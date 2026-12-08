@@ -23,6 +23,7 @@ ROUTES = {
     f"/api/v4/user/profile/progress/challenges/{UID}": "challenges.json",
     f"/api/v4/user/profile/progress/sherlocks/{UID}": "sherlocks.json",
     f"/api/v4/user/profile/activity/{UID}": "activity.json",
+    f"/api/v5/user/profile/activity/{UID}?per_page=10": "activity.json",
 }
 
 

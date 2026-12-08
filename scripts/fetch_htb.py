@@ -85,7 +85,11 @@ HTTP_HINTS = {
 
 
 def api_get(path: str, token: str):
-    url = f"{API_BASE}/{path.lstrip('/')}"
+    base = API_BASE
+    if path.startswith("v5:"):  # a few endpoints have moved to /api/v5
+        path = path[3:]
+        base = API_BASE[:-3] + "/v5" if API_BASE.endswith("/v4") else API_BASE
+    url = f"{base}/{path.lstrip('/')}"
     req = urllib.request.Request(url, headers={
         "Authorization": f"Bearer {token}",
         "Accept": "application/json",
@@ -233,16 +237,19 @@ def normalise_progress(resp, prefer=()):
 def normalise_activity(resp, limit: int = 25):
     items = unwrap(resp, "profile", "activity")
     if not isinstance(items, list):
+        items = unwrap(resp, "data") if isinstance(unwrap(resp, "data"), list) else None
+    if not isinstance(items, list):
         items = find_named_list(resp) or []
     out = []
     for a in items[:limit]:
         if not isinstance(a, dict):
             continue
         out.append({
-            "date": str(a.get("date") or "")[:25],
-            "object_type": str(a.get("object_type") or "")[:20],
-            "type": str(a.get("type") or "")[:20],
-            "name": str(a.get("name") or "")[:60],
+            "date": str(a.get("date") or a.get("created_at") or a.get("completed_at")
+                        or a.get("owned_at") or "")[:25],
+            "object_type": str(a.get("object_type") or a.get("content_type") or "")[:20],
+            "type": str(a.get("type") or a.get("own_type") or "")[:20],
+            "name": str(a.get("name") or a.get("content_name") or a.get("title") or "")[:60],
             "points": num(a.get("points")),
             "first_blood": bool(a.get("first_blood")),
             "category": str(a.get("challenge_category") or a.get("category") or "")[:40],
@@ -404,8 +411,8 @@ def main() -> int:
                                   ["user/profile/progress/challenges/{id}"], normalise_progress)
     s_resp, sherlocks = optional("sherlocks_by_category",
                                  ["user/profile/progress/sherlocks/{id}"], normalise_progress)
-    _, activity = optional("activity", ["user/profile/activity/{id}", "users/{id}/profile/activity",
-                                       "profile/activity/{id}"], normalise_activity)
+    _, activity = optional("activity", ["v5:user/profile/activity/{id}?per_page=10",
+                                       "user/profile/activity/{id}"], normalise_activity)
 
     def total(resp, items, prev_key):
         found = find_solved_total(resp) if resp else None
