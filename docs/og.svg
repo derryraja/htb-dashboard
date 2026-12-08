@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="1200" height="630" fill="#0f1623"/>
+  <g transform="translate(100,70) scale(2.0)">
+  <rect x="0.5" y="0.5" width="499" height="213" rx="12" fill="#161f2e" stroke="#ffffff" stroke-opacity="0.08"/>
+  <circle cx="46" cy="46" r="22" fill="#253043"/>
+  <text x="46" y="51" text-anchor="middle" font-size="15" font-weight="600" fill="#e8edf5">DE</text>
+  <text x="82" y="42" font-size="17" font-weight="600" fill="#e8edf5">derryraja</text>
+  <text x="82" y="62" font-size="12" fill="#9aa6b8">Noob · Hack The Box</text>
+  <text x="476" y="38" text-anchor="end" font-size="11" fill="#9aa6b8">Global rank</text>
+  <text x="476" y="64" text-anchor="end" font-size="22" font-weight="600" fill="#e8edf5">Unranked</text>
+  <line x1="24" y1="86" x2="476" y2="86" stroke="#253043" stroke-width="1"/>
+  <text x="24" y="120" font-size="19" font-weight="600" fill="#e8edf5">0</text>
+  <text x="24" y="138" font-size="11" fill="#9aa6b8">Points</text>
+  <text x="116" y="120" font-size="19" font-weight="600" fill="#e8edf5">0</text>
+  <text x="116" y="138" font-size="11" fill="#9aa6b8">System owns</text>
+  <text x="208" y="120" font-size="19" font-weight="600" fill="#e8edf5">0</text>
+  <text x="208" y="138" font-size="11" fill="#9aa6b8">User owns</text>
+  <text x="300" y="120" font-size="19" font-weight="600" fill="#e8edf5">0</text>
+  <text x="300" y="138" font-size="11" fill="#9aa6b8">Challenges</text>
+  <text x="392" y="120" font-size="19" font-weight="600" fill="#e8edf5">0</text>
+  <text x="392" y="138" font-size="11" fill="#9aa6b8">Bloods</text>
+  <text x="24" y="166" font-size="12" fill="#9aa6b8">Progress to Script Kiddie</text>
+  <text x="476" y="166" text-anchor="end" font-size="12" font-weight="600" fill="#e8edf5">0%</text>
+  <rect x="24" y="174" width="452" height="8" rx="4" fill="#2b4024"/>
+  <text x="24" y="203" font-size="10" fill="#9aa6b8">Hack The Box Labs</text>
+  <text x="476" y="203" text-anchor="end" font-size="10" fill="#9aa6b8">Updated 8 Dec 2026</text>
+  </g>
+  <text x="600" y="575" text-anchor="middle" font-size="24" fill="#9aa6b8">derryraja.github.io/htb-dashboard</text>
+</svg>

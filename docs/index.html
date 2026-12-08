@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>derryraja · Hack The Box progress</title>
+<meta name="description" content="Noob on Hack The Box · global rank Unranked · 0 points · 0 system owns">
+<meta property="og:type" content="website">
+<meta property="og:title" content="derryraja · Hack The Box progress">
+<meta property="og:description" content="Noob on Hack The Box · global rank Unranked · 0 points · 0 system owns">
+<meta property="og:image" content="https://derryraja.github.io/htb-dashboard/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://derryraja.github.io/htb-dashboard/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://derryraja.github.io/htb-dashboard/og.png">
+<style>
+  :root { color-scheme: dark; --page:#0f1623; --surface:#161f2e; --grid:#253043; --base:#3a4659;
+          --ink:#e8edf5; --ink2:#9aa6b8; --accent:#76b300; --track:#2b4024; --up:#53c556; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--page); color:var(--ink); font:14px/1.5 system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  main { max-width:1080px; margin:0 auto; padding:32px 20px 48px; }
+  a { color:var(--ink); }
+  .banner { background:var(--surface); border:1px solid var(--base); color:var(--ink2); border-radius:8px;
+            padding:8px 12px; margin-bottom:20px; font-size:13px; }
+  header { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:24px; }
+  .avatar { width:64px; height:64px; border-radius:50%; object-fit:cover; flex:none; }
+  .initials { display:grid; place-items:center; background:var(--grid); font-weight:600; font-size:22px; }
+  h1 { margin:0; font-size:26px; font-weight:600; }
+  .who { flex:1; min-width:220px; }
+  .who p { margin:2px 0 0; color:var(--ink2); }
+  .links { text-align:right; color:var(--ink2); font-size:13px; }
+  .links a { display:inline-block; margin-bottom:4px; }
+  .card { background:var(--surface); border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:20px; }
+  .grid-top { display:grid; grid-template-columns: minmax(220px, 1fr) 3fr; gap:16px; margin-bottom:16px; }
+  .hero-label, .tile-label { color:var(--ink2); font-size:13px; }
+  .hero-value { font-size:52px; font-weight:600; line-height:1.1; margin:6px 0 4px; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:16px; }
+  .tile-value { font-size:26px; font-weight:600; margin-top:2px; }
+  .tiles .tile { background:var(--surface); border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:16px; }
+  .delta { color:var(--ink2); font-size:12px; margin-top:2px; }
+  .delta.good { color:var(--up); }
+  h2 { margin:0; font-size:16px; font-weight:600; }
+  .sub { color:var(--ink2); margin:2px 0 12px; font-size:13px; }
+  .meter-head { display:flex; justify-content:space-between; align-items:baseline; }
+  .meter-value { font-weight:600; font-size:16px; }
+  .meter { height:8px; border-radius:4px; background:var(--track); margin:12px 0 8px; overflow:hidden; }
+  .meter > div { height:100%; background:var(--accent); border-radius:4px; }
+  .stack { display:grid; gap:16px; margin-top:16px; }
+  .two { display:grid; grid-template-columns:repeat(auto-fit, minmax(380px, 1fr)); gap:16px; }
+  svg.chart { width:100%; height:auto; display:block; overflow:visible; }
+  svg text { font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .tick { fill:var(--ink2); font-size:11px; font-variant-numeric:tabular-nums; }
+  .label { fill:var(--ink); font-size:12px; }
+  .value, .endlabel { fill:var(--ink2); font-size:12px; }
+  .endlabel { fill:var(--ink); }
+  .row { cursor:default; outline:none; }
+  .row:hover .bar, .row:focus .bar { filter:brightness(1.25); }
+  .row:focus-visible .hit { stroke:var(--ink2); stroke-width:1; }
+  .xhair, .xdot { visibility:hidden; pointer-events:none; }
+  .overlay { outline:none; }
+  .overlay:focus-visible { stroke:var(--ink2); stroke-width:1; }
+  details { margin-top:10px; color:var(--ink2); font-size:13px; }
+  summary { cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin-top:8px; color:var(--ink); }
+  th { text-align:left; font-weight:500; color:var(--ink2); font-size:12px; border-bottom:1px solid var(--base); padding:6px 8px; }
+  td { border-bottom:1px solid var(--grid); padding:8px; }
+  .n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  table.activity td:first-child, table.activity th:first-child { text-align:left; }
+  .pill { display:inline-block; font-size:11px; color:var(--ink); border:1px solid var(--base); border-radius:999px;
+          padding:0 8px; margin-left:6px; }
+  .empty { color:var(--ink2); margin:8px 0 0; }
+  #tip { position:fixed; pointer-events:none; background:#0b111b; border:1px solid var(--base); border-radius:8px;
+         padding:8px 10px; font-size:12px; color:var(--ink2); display:none; z-index:10; max-width:260px; }
+  #tip strong { display:block; color:var(--ink); font-size:14px; font-weight:600; }
+  footer { color:var(--ink2); font-size:12px; margin-top:28px; }
+  @media (max-width: 760px) { .grid-top, .two { grid-template-columns:1fr; } .links { text-align:left; }
+                               .hero-value { font-size:48px; } }
+</style>
+</head>
+<body>
+<main>
+  
+  <header>
+    <div class="avatar initials" aria-hidden="true">DE</div>
+    <div class="who">
+      <h1>derryraja</h1>
+      <p>Noob · Hack The Box · United Kingdom</p>
+    </div>
+    <div class="links">
+      <a href="https://app.hackthebox.com/profile/687842" rel="noopener">View profile on Hack The Box ↗</a><br>
+      Updated 8 Dec 2026
+    </div>
+  </header>
+
+  <div class="grid-top">
+    <section class="card">
+      <div class="hero-label">Global rank</div>
+      <div class="hero-value">Unranked</div>
+      
+    </section>
+    <div class="tiles"><div class="tile"><div class="tile-label">Points</div><div class="tile-value">0</div></div><div class="tile"><div class="tile-label">System owns</div><div class="tile-value">0</div></div><div class="tile"><div class="tile-label">User owns</div><div class="tile-value">0</div></div><div class="tile"><div class="tile-label">Challenges solved</div><div class="tile-value">0 / 867</div></div><div class="tile"><div class="tile-label">Sherlocks solved</div><div class="tile-value">0 / 332</div></div><div class="tile"><div class="tile-label">First bloods</div><div class="tile-value">0</div></div><div class="tile"><div class="tile-label">Respect</div><div class="tile-value">0</div></div></div>
+  </div>
+  
+    <section class="card">
+      <div class="meter-head"><h2>Progress to Script Kiddie</h2><span class="meter-value">0%</span></div>
+      <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+           aria-label="Progress from Noob to Script Kiddie"><div style="width:0.0%"></div></div>
+      <p class="sub">Noob → Script Kiddie</p>
+    </section>
+
+  <div class="stack">
+    <section class="card">
+      <h2 id="pts-h">Points over time</h2>
+      <p class="sub">One snapshot per day</p>
+      <p class="empty">Progress history builds up from the first run - one point is saved each day, so this chart fills in over the coming days.</p>
+    </section>
+    <div class="two">
+      <section class="card">
+        <h2 id="os-h">Machines by operating system</h2>
+        <p class="sub">Share of machines owned · 0 / 564 overall</p>
+        <svg class="chart" viewBox="0 0 440 150" role="group" aria-labelledby="os-h">
+<line x1="112.0" y1="2" x2="112.0" y2="126" stroke="#3a4659" stroke-width="1"/>
+<text class="tick" x="112.0" y="142" text-anchor="middle">0%</text>
+<line x1="254.0" y1="2" x2="254.0" y2="126" stroke="#253043" stroke-width="1"/>
+<text class="tick" x="254.0" y="142" text-anchor="middle">50%</text>
+<line x1="396.0" y1="2" x2="396.0" y2="126" stroke="#253043" stroke-width="1"/>
+<text class="tick" x="396.0" y="142" text-anchor="middle">100%</text>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Medium&quot;, &quot;0 of 199 machines&quot;]" aria-label="Medium: 0% complete, 0 of 199 machines">
+<rect class="hit" x="0" y="6" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="25.0" text-anchor="end">Medium</text>
+<text class="value" x="118.0" y="25.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Easy&quot;, &quot;0 of 167 machines&quot;]" aria-label="Easy: 0% complete, 0 of 167 machines">
+<rect class="hit" x="0" y="36" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="55.0" text-anchor="end">Easy</text>
+<text class="value" x="118.0" y="55.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Hard&quot;, &quot;0 of 126 machines&quot;]" aria-label="Hard: 0% complete, 0 of 126 machines">
+<rect class="hit" x="0" y="66" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="85.0" text-anchor="end">Hard</text>
+<text class="value" x="118.0" y="85.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Insane&quot;, &quot;0 of 72 machines&quot;]" aria-label="Insane: 0% complete, 0 of 72 machines">
+<rect class="hit" x="0" y="96" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="115.0" text-anchor="end">Insane</text>
+<text class="value" x="118.0" y="115.0">0%</text>
+</g>
+</svg>
+<details><summary>Show as table</summary><table><thead><tr><th>Name</th><th class='n'>Owned</th><th class='n'>Total</th><th class='n'>Complete</th></tr></thead><tbody><tr><td>Medium</td><td class='n'>0</td><td class='n'>199</td><td class='n'>0%</td></tr><tr><td>Easy</td><td class='n'>0</td><td class='n'>167</td><td class='n'>0%</td></tr><tr><td>Hard</td><td class='n'>0</td><td class='n'>126</td><td class='n'>0%</td></tr><tr><td>Insane</td><td class='n'>0</td><td class='n'>72</td><td class='n'>0%</td></tr></tbody></table></details>
+      </section>
+      <section class="card">
+        <h2 id="ch-h">Challenges by category</h2>
+        <p class="sub">Share of challenges solved</p>
+        <svg class="chart" viewBox="0 0 440 540" role="group" aria-labelledby="ch-h">
+<line x1="112.0" y1="2" x2="112.0" y2="516" stroke="#3a4659" stroke-width="1"/>
+<text class="tick" x="112.0" y="532" text-anchor="middle">0%</text>
+<line x1="254.0" y1="2" x2="254.0" y2="516" stroke="#253043" stroke-width="1"/>
+<text class="tick" x="254.0" y="532" text-anchor="middle">50%</text>
+<line x1="396.0" y1="2" x2="396.0" y2="516" stroke="#253043" stroke-width="1"/>
+<text class="tick" x="396.0" y="532" text-anchor="middle">100%</text>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Web&quot;, &quot;0 of 175 challenges&quot;]" aria-label="Web: 0% complete, 0 of 175 challenges">
+<rect class="hit" x="0" y="6" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="25.0" text-anchor="end">Web</text>
+<text class="value" x="118.0" y="25.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Pwn&quot;, &quot;0 of 138 challenges&quot;]" aria-label="Pwn: 0% complete, 0 of 138 challenges">
+<rect class="hit" x="0" y="36" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="55.0" text-anchor="end">Pwn</text>
+<text class="value" x="118.0" y="55.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Crypto&quot;, &quot;0 of 133 challenges&quot;]" aria-label="Crypto: 0% complete, 0 of 133 challenges">
+<rect class="hit" x="0" y="66" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="85.0" text-anchor="end">Crypto</text>
+<text class="value" x="118.0" y="85.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Reversing&quot;, &quot;0 of 103 challenges&quot;]" aria-label="Reversing: 0% complete, 0 of 103 challenges">
+<rect class="hit" x="0" y="96" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="115.0" text-anchor="end">Reversing</text>
+<text class="value" x="118.0" y="115.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Forensics&quot;, &quot;0 of 77 challenges&quot;]" aria-label="Forensics: 0% complete, 0 of 77 challenges">
+<rect class="hit" x="0" y="126" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="145.0" text-anchor="end">Forensics</text>
+<text class="value" x="118.0" y="145.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Misc&quot;, &quot;0 of 61 challenges&quot;]" aria-label="Misc: 0% complete, 0 of 61 challenges">
+<rect class="hit" x="0" y="156" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="175.0" text-anchor="end">Misc</text>
+<text class="value" x="118.0" y="175.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Hardware&quot;, &quot;0 of 44 challenges&quot;]" aria-label="Hardware: 0% complete, 0 of 44 challenges">
+<rect class="hit" x="0" y="186" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="205.0" text-anchor="end">Hardware</text>
+<text class="value" x="118.0" y="205.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Mobile&quot;, &quot;0 of 25 challenges&quot;]" aria-label="Mobile: 0% complete, 0 of 25 challenges">
+<rect class="hit" x="0" y="216" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="235.0" text-anchor="end">Mobile</text>
+<text class="value" x="118.0" y="235.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Coding&quot;, &quot;0 of 19 challenges&quot;]" aria-label="Coding: 0% complete, 0 of 19 challenges">
+<rect class="hit" x="0" y="246" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="265.0" text-anchor="end">Coding</text>
+<text class="value" x="118.0" y="265.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;AI/ML&quot;, &quot;0 of 18 challenges&quot;]" aria-label="AI/ML: 0% complete, 0 of 18 challenges">
+<rect class="hit" x="0" y="276" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="295.0" text-anchor="end">AI/ML</text>
+<text class="value" x="118.0" y="295.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Blockchain&quot;, &quot;0 of 17 challenges&quot;]" aria-label="Blockchain: 0% complete, 0 of 17 challenges">
+<rect class="hit" x="0" y="306" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="325.0" text-anchor="end">Blockchain</text>
+<text class="value" x="118.0" y="325.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;GamePwn&quot;, &quot;0 of 13 challenges&quot;]" aria-label="GamePwn: 0% complete, 0 of 13 challenges">
+<rect class="hit" x="0" y="336" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="355.0" text-anchor="end">GamePwn</text>
+<text class="value" x="118.0" y="355.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;ICS&quot;, &quot;0 of 11 challenges&quot;]" aria-label="ICS: 0% complete, 0 of 11 challenges">
+<rect class="hit" x="0" y="366" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="385.0" text-anchor="end">ICS</text>
+<text class="value" x="118.0" y="385.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;OSINT&quot;, &quot;0 of 11 challenges&quot;]" aria-label="OSINT: 0% complete, 0 of 11 challenges">
+<rect class="hit" x="0" y="396" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="415.0" text-anchor="end">OSINT</text>
+<text class="value" x="118.0" y="415.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Satellite&quot;, &quot;0 of 9 challenges&quot;]" aria-label="Satellite: 0% complete, 0 of 9 challenges">
+<rect class="hit" x="0" y="426" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="445.0" text-anchor="end">Satellite</text>
+<text class="value" x="118.0" y="445.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Quantum&quot;, &quot;0 of 7 challenges&quot;]" aria-label="Quantum: 0% complete, 0 of 7 challenges">
+<rect class="hit" x="0" y="456" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="475.0" text-anchor="end">Quantum</text>
+<text class="value" x="118.0" y="475.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Secure Coding&quot;, &quot;0 of 6 challenges&quot;]" aria-label="Secure Coding: 0% complete, 0 of 6 challenges">
+<rect class="hit" x="0" y="486" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="505.0" text-anchor="end">Secure Coding</text>
+<text class="value" x="118.0" y="505.0">0%</text>
+</g>
+</svg>
+<details><summary>Show as table</summary><table><thead><tr><th>Name</th><th class='n'>Owned</th><th class='n'>Total</th><th class='n'>Complete</th></tr></thead><tbody><tr><td>Web</td><td class='n'>0</td><td class='n'>175</td><td class='n'>0%</td></tr><tr><td>Pwn</td><td class='n'>0</td><td class='n'>138</td><td class='n'>0%</td></tr><tr><td>Crypto</td><td class='n'>0</td><td class='n'>133</td><td class='n'>0%</td></tr><tr><td>Reversing</td><td class='n'>0</td><td class='n'>103</td><td class='n'>0%</td></tr><tr><td>Forensics</td><td class='n'>0</td><td class='n'>77</td><td class='n'>0%</td></tr><tr><td>Misc</td><td class='n'>0</td><td class='n'>61</td><td class='n'>0%</td></tr><tr><td>Hardware</td><td class='n'>0</td><td class='n'>44</td><td class='n'>0%</td></tr><tr><td>Mobile</td><td class='n'>0</td><td class='n'>25</td><td class='n'>0%</td></tr><tr><td>Coding</td><td class='n'>0</td><td class='n'>19</td><td class='n'>0%</td></tr><tr><td>AI/ML</td><td class='n'>0</td><td class='n'>18</td><td class='n'>0%</td></tr><tr><td>Blockchain</td><td class='n'>0</td><td class='n'>17</td><td class='n'>0%</td></tr><tr><td>GamePwn</td><td class='n'>0</td><td class='n'>13</td><td class='n'>0%</td></tr><tr><td>ICS</td><td class='n'>0</td><td class='n'>11</td><td class='n'>0%</td></tr><tr><td>OSINT</td><td class='n'>0</td><td class='n'>11</td><td class='n'>0%</td></tr><tr><td>Satellite</td><td class='n'>0</td><td class='n'>9</td><td class='n'>0%</td></tr><tr><td>Quantum</td><td class='n'>0</td><td class='n'>7</td><td class='n'>0%</td></tr><tr><td>Secure Coding</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0%</td></tr></tbody></table></details>
+      </section>
+
+      <section class="card">
+        <h2 id="sh-h">Sherlocks by category</h2>
+        <p class="sub">Defensive investigation labs, share completed</p>
+        <svg class="chart" viewBox="0 0 440 300" role="group" aria-labelledby="sh-h">
+<line x1="112.0" y1="2" x2="112.0" y2="276" stroke="#3a4659" stroke-width="1"/>
+<text class="tick" x="112.0" y="292" text-anchor="middle">0%</text>
+<line x1="254.0" y1="2" x2="254.0" y2="276" stroke="#253043" stroke-width="1"/>
+<text class="tick" x="254.0" y="292" text-anchor="middle">50%</text>
+<line x1="396.0" y1="2" x2="396.0" y2="276" stroke="#253043" stroke-width="1"/>
+<text class="tick" x="396.0" y="292" text-anchor="middle">100%</text>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;DFIR&quot;, &quot;0 of 192 Sherlocks&quot;]" aria-label="DFIR: 0% complete, 0 of 192 Sherlocks">
+<rect class="hit" x="0" y="6" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="25.0" text-anchor="end">DFIR</text>
+<text class="value" x="118.0" y="25.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Malware Analysis&quot;, &quot;0 of 92 Sherlocks&quot;]" aria-label="Malware Analysis: 0% complete, 0 of 92 Sherlocks">
+<rect class="hit" x="0" y="36" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="55.0" text-anchor="end">Malware Analysis</text>
+<text class="value" x="118.0" y="55.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;SOC&quot;, &quot;0 of 18 Sherlocks&quot;]" aria-label="SOC: 0% complete, 0 of 18 Sherlocks">
+<rect class="hit" x="0" y="66" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="85.0" text-anchor="end">SOC</text>
+<text class="value" x="118.0" y="85.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Cloud&quot;, &quot;0 of 12 Sherlocks&quot;]" aria-label="Cloud: 0% complete, 0 of 12 Sherlocks">
+<rect class="hit" x="0" y="96" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="115.0" text-anchor="end">Cloud</text>
+<text class="value" x="118.0" y="115.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Threat Intelligence&quot;, &quot;0 of 11 Sherlocks&quot;]" aria-label="Threat Intelligence: 0% complete, 0 of 11 Sherlocks">
+<rect class="hit" x="0" y="126" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="145.0" text-anchor="end">Threat Intellig…</text>
+<text class="value" x="118.0" y="145.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Detection Engineering&quot;, &quot;0 of 2 Sherlocks&quot;]" aria-label="Detection Engineering: 0% complete, 0 of 2 Sherlocks">
+<rect class="hit" x="0" y="156" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="175.0" text-anchor="end">Detection Engin…</text>
+<text class="value" x="118.0" y="175.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;ICS/OT&quot;, &quot;0 of 2 Sherlocks&quot;]" aria-label="ICS/OT: 0% complete, 0 of 2 Sherlocks">
+<rect class="hit" x="0" y="186" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="205.0" text-anchor="end">ICS/OT</text>
+<text class="value" x="118.0" y="205.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Threat Hunting&quot;, &quot;0 of 2 Sherlocks&quot;]" aria-label="Threat Hunting: 0% complete, 0 of 2 Sherlocks">
+<rect class="hit" x="0" y="216" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="235.0" text-anchor="end">Threat Hunting</text>
+<text class="value" x="118.0" y="235.0">0%</text>
+</g>
+<g class="row" tabindex="0" data-tip="[&quot;0% complete&quot;, &quot;Harden&quot;, &quot;0 of 1 Sherlocks&quot;]" aria-label="Harden: 0% complete, 0 of 1 Sherlocks">
+<rect class="hit" x="0" y="246" width="440" height="30" fill="transparent"/>
+<text class="label" x="102" y="265.0" text-anchor="end">Harden</text>
+<text class="value" x="118.0" y="265.0">0%</text>
+</g>
+</svg>
+<details><summary>Show as table</summary><table><thead><tr><th>Name</th><th class='n'>Owned</th><th class='n'>Total</th><th class='n'>Complete</th></tr></thead><tbody><tr><td>DFIR</td><td class='n'>0</td><td class='n'>192</td><td class='n'>0%</td></tr><tr><td>Malware Analysis</td><td class='n'>0</td><td class='n'>92</td><td class='n'>0%</td></tr><tr><td>SOC</td><td class='n'>0</td><td class='n'>18</td><td class='n'>0%</td></tr><tr><td>Cloud</td><td class='n'>0</td><td class='n'>12</td><td class='n'>0%</td></tr><tr><td>Threat Intelligence</td><td class='n'>0</td><td class='n'>11</td><td class='n'>0%</td></tr><tr><td>Detection Engineering</td><td class='n'>0</td><td class='n'>2</td><td class='n'>0%</td></tr><tr><td>ICS/OT</td><td class='n'>0</td><td class='n'>2</td><td class='n'>0%</td></tr><tr><td>Threat Hunting</td><td class='n'>0</td><td class='n'>2</td><td class='n'>0%</td></tr><tr><td>Harden</td><td class='n'>0</td><td class='n'>1</td><td class='n'>0%</td></tr></tbody></table></details>
+      </section>
+    </div>
+    <section class="card">
+      <h2>Recent activity</h2>
+      <p class="empty">No recent activity.</p>
+    </section>
+  </div>
+
+  <footer>Data from the Hack The Box Labs API, refreshed daily by GitHub Actions · <a href="https://github.com/derryraja/htb-dashboard">Source</a>.
+  Not affiliated with Hack The Box.</footer>
+</main>
+<div id="tip" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  const tip = document.getElementById('tip');
+  function show(lines, x, y) {
+    tip.replaceChildren();
+    lines.forEach((line, i) => {
+      const el = document.createElement(i === 0 ? 'strong' : 'div');
+      el.textContent = line;
+      tip.appendChild(el);
+    });
+    tip.style.display = 'block';
+    const r = tip.getBoundingClientRect();
+    tip.style.left = Math.min(x + 14, innerWidth - r.width - 8) + 'px';
+    tip.style.top = Math.max(8, y - r.height - 10) + 'px';
+  }
+  const hide = () => { tip.style.display = 'none'; };
+
+  document.querySelectorAll('[data-tip]').forEach(el => {
+    const lines = JSON.parse(el.dataset.tip);
+    el.addEventListener('pointermove', e => show(lines, e.clientX, e.clientY));
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', () => { const b = el.getBoundingClientRect(); show(lines, b.left + b.width / 2, b.top); });
+    el.addEventListener('blur', hide);
+  });
+
+  document.querySelectorAll('.overlay[data-series]').forEach(ov => {
+    const svg = ov.ownerSVGElement, pts = JSON.parse(ov.dataset.series);
+    const xh = svg.querySelector('.xhair'), dot = svg.querySelector('.xdot');
+    let idx = pts.length - 1;
+    function place(i, cx, cy) {
+      idx = Math.max(0, Math.min(pts.length - 1, i));
+      const p = pts[idx];
+      xh.setAttribute('x1', p.x); xh.setAttribute('x2', p.x);
+      dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y);
+      xh.style.visibility = dot.style.visibility = 'visible';
+      if (cx === undefined) {
+        const m = svg.getScreenCTM();
+        cx = m.a * p.x + m.e; cy = m.d * p.y + m.f;
+      }
+      show(p.tip, cx, cy);
+    }
+    function clear() { xh.style.visibility = dot.style.visibility = 'hidden'; hide(); }
+    ov.addEventListener('pointermove', e => {
+      const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      const x = pt.matrixTransform(svg.getScreenCTM().inverse()).x;
+      let best = 0;
+      pts.forEach((p, i) => { if (Math.abs(p.x - x) < Math.abs(pts[best].x - x)) best = i; });
+      place(best, e.clientX, e.clientY);
+    });
+    ov.addEventListener('pointerleave', clear);
+    ov.addEventListener('focus', () => place(idx));
+    ov.addEventListener('blur', clear);
+    ov.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { place(idx - 1); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { place(idx + 1); e.preventDefault(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

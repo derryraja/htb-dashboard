@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-08T10:58:57Z",
+  "profile": {
+    "id": 687842,
+    "name": "derryraja",
+    "rank": "Noob",
+    "rank_id": 1,
+    "points": 0,
+    "system_owns": 0,
+    "user_owns": 0,
+    "system_bloods": 0,
+    "user_bloods": 0,
+    "respects": 0,
+    "current_rank_progress": 0,
+    "next_rank": "Script Kiddie",
+    "next_rank_points": 0,
+    "rank_ownership": 0,
+    "country_name": "United Kingdom",
+    "country_code": "GB",
+    "profile_url": "https://app.hackthebox.com/profile/687842",
+    "avatar_file": null
+  },
+  "totals": {
+    "machines": {
+      "owned": 0,
+      "total": 564
+    },
+    "challenges": {
+      "owned": 0,
+      "total": 867
+    },
+    "sherlocks": {
+      "owned": 0,
+      "total": 332
+    }
+  },
+  "machines_by_os": [
+    {
+      "name": "Easy",
+      "owned": 0,
+      "total": 167,
+      "percent": 0.0
+    },
+    {
+      "name": "Medium",
+      "owned": 0,
+      "total": 199,
+      "percent": 0.0
+    },
+    {
+      "name": "Hard",
+      "owned": 0,
+      "total": 126,
+      "percent": 0.0
+    },
+    {
+      "name": "Insane",
+      "owned": 0,
+      "total": 72,
+      "percent": 0.0
+    }
+  ],
+  "challenges_by_category": [
+    {
+      "name": "Reversing",
+      "owned": 0,
+      "total": 103,
+      "percent": 0.0
+    },
+    {
+      "name": "Crypto",
+      "owned": 0,
+      "total": 133,
+      "percent": 0.0
+    },
+    {
+      "name": "Pwn",
+      "owned": 0,
+      "total": 138,
+      "percent": 0.0
+    },
+    {
+      "name": "Web",
+      "owned": 0,
+      "total": 175,
+      "percent": 0.0
+    },
+    {
+      "name": "Misc",
+      "owned": 0,
+      "total": 61,
+      "percent": 0.0
+    },
+    {
+      "name": "Forensics",
+      "owned": 0,
+      "total": 77,
+      "percent": 0.0
+    },
+    {
+      "name": "Mobile",
+      "owned": 0,
+      "total": 25,
+      "percent": 0.0
+    },
+    {
+      "name": "OSINT",
+      "owned": 0,
+      "total": 11,
+      "percent": 0.0
+    },
+    {
+      "name": "Hardware",
+      "owned": 0,
+      "total": 44,
+      "percent": 0.0
+    },
+    {
+      "name": "GamePwn",
+      "owned": 0,
+      "total": 13,
+      "percent": 0.0
+    },
+    {
+      "name": "Blockchain",
+      "owned": 0,
+      "total": 17,
+      "percent": 0.0
+    },
+    {
+      "name": "AI/ML",
+      "owned": 0,
+      "total": 18,
+      "percent": 0.0
+    },
+    {
+      "name": "Coding",
+      "owned": 0,
+      "total": 19,
+      "percent": 0.0
+    },
+    {
+      "name": "Secure Coding",
+      "owned": 0,
+      "total": 6,
+      "percent": 0.0
+    },
+    {
+      "name": "ICS",
+      "owned": 0,
+      "total": 11,
+      "percent": 0.0
+    },
+    {
+      "name": "Quantum",
+      "owned": 0,
+      "total": 7,
+      "percent": 0.0
+    },
+    {
+      "name": "Satellite",
+      "owned": 0,
+      "total": 9,
+      "percent": 0.0
+    }
+  ],
+  "sherlocks_by_category": [
+    {
+      "name": "DFIR",
+      "owned": 0,
+      "total": 192,
+      "percent": 0.0
+    },
+    {
+      "name": "Cloud",
+      "owned": 0,
+      "total": 12,
+      "percent": 0.0
+    },
+    {
+      "name": "Malware Analysis",
+      "owned": 0,
+      "total": 92,
+      "percent": 0.0
+    },
+    {
+      "name": "SOC",
+      "owned": 0,
+      "total": 18,
+      "percent": 0.0
+    },
+    {
+      "name": "Threat Intelligence",
+      "owned": 0,
+      "total": 11,
+      "percent": 0.0
+    },
+    {
+      "name": "Threat Hunting",
+      "owned": 0,
+      "total": 2,
+      "percent": 0.0
+    },
+    {
+      "name": "ICS/OT",
+      "owned": 0,
+      "total": 2,
+      "percent": 0.0
+    },
+    {
+      "name": "Detection Engineering",
+      "owned": 0,
+      "total": 2,
+      "percent": 0.0
+    },
+    {
+      "name": "Harden",
+      "owned": 0,
+      "total": 1,
+      "percent": 0.0
+    }
+  ],
+  "activity": []
+}
