@@ -236,6 +236,58 @@ def card_svg(snap, watermark: str = "") -> str:
             f'  <title id="t">{esc(title)}</title>\n  {card_body(snap, watermark)}\n</svg>\n')
 
 
+def mini_card_svg(snap, watermark: str = "") -> str:
+    """Compact README card: who, plus the latest completed boxes (or a short note if none yet)."""
+    p = snap["profile"]
+    W = 500
+    seen, recent = set(), []
+    for a in snap.get("activity") or []:
+        key = (a.get("name"), a.get("object_type"))
+        if not a.get("name") or key in seen:
+            continue
+        seen.add(key)
+        recent.append(a)
+        if len(recent) == 3:
+            break
+    H = 76 + (26 + 22 * len(recent) if recent else 52) + (14 if watermark else 0)
+    avatar = avatar_data_uri(p)
+    out = [f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="10" fill="{SURFACE}" '
+           f'stroke="#ffffff" stroke-opacity="0.08"/>']
+    if avatar:
+        out.append('<clipPath id="mav"><circle cx="36" cy="34" r="16"/></clipPath>')
+        out.append(f'<image href="{avatar}" x="20" y="18" width="32" height="32" clip-path="url(#mav)" '
+                   f'preserveAspectRatio="xMidYMid slice"/>')
+    else:
+        out.append(f'<circle cx="36" cy="34" r="16" fill="{GRID}"/>')
+        out.append(f'<text x="36" y="38" text-anchor="middle" font-size="11" font-weight="600" fill="{INK}">'
+                   f'{esc(initials(p.get("name", "")))}</text>')
+    out.append(f'<text x="62" y="31" font-size="14" font-weight="600" fill="{INK}">Hack The Box</text>')
+    out.append(f'<text x="62" y="48" font-size="11" fill="{INK2}">{esc(trunc(p.get("name", ""), 24))} · Labs</text>')
+    owned = (num(p.get("system_owns")) or 0)
+    pts = num(p.get("points")) or 0
+    right = (f"{fmt_int(owned)} boxes owned · {fmt_int(pts)} pts" if owned or pts
+             else f"Updated {fmt_date(snap.get('generated_at'))}")
+    out.append(f'<text x="{W - 20}" y="39" text-anchor="end" font-size="11" fill="{INK2}">{esc(right)}</text>')
+    out.append(f'<line x1="20" y1="64" x2="{W - 20}" y2="64" stroke="{GRID}" stroke-width="1"/>')
+    if recent:
+        out.append(f'<text x="20" y="86" font-size="11" fill="{INK2}">Recently completed</text>')
+        for i, a in enumerate(recent):
+            y = 108 + i * 22
+            out.append(f'<circle cx="24" cy="{y - 4}" r="3" fill="{ACCENT}"/>')
+            out.append(f'<text x="34" y="{y}" font-size="12" font-weight="600" fill="{INK}">{esc(trunc(a["name"], 28))}</text>')
+            out.append(f'<text x="{W - 20}" y="{y}" text-anchor="end" font-size="11" fill="{INK2}">'
+                       f'{esc(activity_kind(a))} · {esc(fmt_date(a.get("date"), year=False))}</text>')
+    else:
+        out.append(f'<text x="20" y="90" font-size="12" fill="{INK}">Working through Hack The Box Labs machines</text>')
+        out.append(f'<text x="20" y="108" font-size="11" fill="{INK2}">Completed boxes appear here automatically</text>')
+    if watermark:
+        out.append(f'<text x="{W - 20}" y="{H - 10}" text-anchor="end" font-size="10" fill="{INK2}">{esc(watermark)}</text>')
+    title = f"{p.get('name', '')} on Hack The Box" + (": recently completed " + ", ".join(a["name"] for a in recent) if recent else "")
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+            f'font-family="{FONT}" role="img" aria-labelledby="mt">\n  <title id="mt">{esc(title)}</title>\n  '
+            + "\n  ".join(out) + "\n</svg>\n")
+
+
 def og_svg(snap, site_url: str, watermark: str = "") -> str:
     scale = 2.0
     x = (1200 - CARD_W * scale) / 2
@@ -678,6 +730,7 @@ def main() -> int:
     card = DOCS / "card.svg"
     card.write_text(card_svg(snap, args.watermark), encoding="utf-8")
     to_png(card, DOCS / "card.png", zoom=2)
+    (DOCS / "card-mini.svg").write_text(mini_card_svg(snap, args.watermark), encoding="utf-8")
 
     og = DOCS / "og.svg"
     og.write_text(og_svg(snap, args.site_url, args.watermark), encoding="utf-8")
@@ -685,7 +738,7 @@ def main() -> int:
 
     (DOCS / "index.html").write_text(page_html(snap, history, args.site_url, args.watermark, args.repo_url),
                                      encoding="utf-8")
-    print("Rendered docs/card.svg, docs/card.png, docs/og.png and docs/index.html")
+    print("Rendered docs/card.svg, docs/card-mini.svg, docs/card.png, docs/og.png and docs/index.html")
     return 0
 
 
