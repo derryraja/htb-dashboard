@@ -196,8 +196,21 @@ OWNED_KEYS = ("owned_machines", "owned_flags", "owned_sherlocks", "owned_challen
 TOTAL_KEYS = ("total_machines", "total_flags", "total_sherlocks", "total_challenges", "total")
 
 
-def normalise_progress(resp):
-    items = find_named_list(resp) or []
+def find_preferred_list(resp, keys):
+    """A named list under one of `keys` (searched a few levels deep), if present."""
+    stack = [resp]
+    while stack:
+        cur = stack.pop(0)
+        if isinstance(cur, dict):
+            for k in keys:
+                if isinstance(cur.get(k), list) and cur[k]:
+                    return cur[k]
+            stack.extend(v for v in cur.values() if isinstance(v, dict))
+    return None
+
+
+def normalise_progress(resp, prefer=()):
+    items = (find_preferred_list(resp, prefer) if prefer else None) or find_named_list(resp) or []
     out = []
     for item in items:
         name = str(item.get("name") or "").strip()
@@ -375,7 +388,8 @@ def main() -> int:
 
     m_resp, machines = optional("machines_by_os",
                                 ["user/profile/progress/machines/os/{id}",
-                                 "user/profile/progress/machines/{id}"], normalise_progress)
+                                 "user/profile/progress/machines/{id}"],
+                                lambda r: normalise_progress(r, ("operating_systems", "os")))
     c_resp, challenges = optional("challenges_by_category",
                                   ["user/profile/progress/challenges/{id}"], normalise_progress)
     s_resp, sherlocks = optional("sherlocks_by_category",

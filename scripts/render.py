@@ -248,10 +248,16 @@ def og_svg(snap, site_url: str, watermark: str = "") -> str:
 
 # --------------------------------------------------------------------------- charts (inline SVG)
 
+DIFFICULTY = {"easy": 0, "medium": 1, "hard": 2, "insane": 3}
+
+
 def bar_chart(items, chart_id: str, noun: str) -> str:
     if not items:
         return '<p class="empty">No data yet.</p>'
-    rows = sorted(items, key=lambda i: (-i["percent"], -(num(i.get("total")) or 0), i["name"]))
+    if {i["name"].lower() for i in items} <= set(DIFFICULTY):
+        rows = sorted(items, key=lambda i: DIFFICULTY[i["name"].lower()])
+    else:
+        rows = sorted(items, key=lambda i: (-i["percent"], -(num(i.get("total")) or 0), i["name"]))
     W, label_w, right = 440, 112, 44
     x0, x1 = label_w, W - right
     row_h, bar_h, top = 30, 12, 6
@@ -428,6 +434,10 @@ def page_html(snap, history, site_url: str, watermark: str, repo_url: str) -> st
                 "<th class='n'>Points</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table>"
                 if rows else '<p class="empty">No recent activity.</p>')
 
+    machine_items = snap.get('machines_by_os') or []
+    by_difficulty = bool(machine_items) and {i["name"].lower() for i in machine_items} <= {"easy", "medium", "hard", "insane"}
+    machine_title = "Machines by difficulty" if by_difficulty else "Machines by operating system"
+
     sherlock_section = ""
     if snap.get("sherlocks_by_category"):
         sherlock_section = f"""
@@ -558,7 +568,7 @@ def page_html(snap, history, site_url: str, watermark: str, repo_url: str) -> st
     </section>
     <div class="two">
       <section class="card">
-        <h2 id="os-h">Machines by operating system</h2>
+        <h2 id="os-h">{machine_title}</h2>
         <p class="sub">Share of machines owned{(' · ' + esc(of(machines)) + ' overall') if machines else ''}</p>
         {bar_chart(snap.get('machines_by_os') or [], 'os', 'machines')}
       </section>
