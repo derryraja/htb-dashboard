@@ -44,7 +44,7 @@ TIMEOUT = 30
 # Public profile fields worth showing. Everything else in the response is dropped.
 PROFILE_FIELDS = (
     "id", "name", "rank", "rank_id", "ranking", "points",
-    "system_owns", "user_owns", "system_bloods", "user_bloods", "respects",
+    "system_owns", "user_owns", "system_bloods", "user_bloods", "challenge_bloods", "respects",
     "current_rank_progress", "next_rank", "next_rank_points",
     "rank_ownership", "rank_requirement",
     "country_name", "country_code", "university_name",
@@ -320,7 +320,7 @@ def update_history(snapshot: dict):
         "user_owns": p.get("user_owns", ""),
         "challenges_solved": (totals.get("challenges") or {}).get("owned", ""),
         "sherlocks_solved": (totals.get("sherlocks") or {}).get("owned", ""),
-        "bloods": (num(p.get("system_bloods")) or 0) + (num(p.get("user_bloods")) or 0),
+        "bloods": sum(num(p.get(k)) or 0 for k in ("system_bloods", "user_bloods", "challenge_bloods")),
         "respects": p.get("respects", ""),
         "rank": p.get("rank", ""),
     }
@@ -389,12 +389,13 @@ def main() -> int:
     m_resp, machines = optional("machines_by_os",
                                 ["user/profile/progress/machines/os/{id}",
                                  "user/profile/progress/machines/{id}"],
-                                lambda r: normalise_progress(r, ("operating_systems", "os")))
+                                lambda r: normalise_progress(r, ("machine_os", "operating_systems", "os")))
     c_resp, challenges = optional("challenges_by_category",
                                   ["user/profile/progress/challenges/{id}"], normalise_progress)
     s_resp, sherlocks = optional("sherlocks_by_category",
                                  ["user/profile/progress/sherlocks/{id}"], normalise_progress)
-    _, activity = optional("activity", ["user/profile/activity/{id}"], normalise_activity)
+    _, activity = optional("activity", ["user/profile/activity/{id}", "users/{id}/profile/activity",
+                                       "profile/activity/{id}"], normalise_activity)
 
     def total(resp, items, prev_key):
         found = find_solved_total(resp) if resp else None

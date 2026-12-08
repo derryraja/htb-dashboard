@@ -194,7 +194,7 @@ def card_body(snap, watermark: str = "") -> str:
                f'{esc(fmt_rank(p.get("ranking")))}</text>')
     out.append(f'<line x1="24" y1="86" x2="476" y2="86" stroke="{GRID}" stroke-width="1"/>')
 
-    bloods = (num(p.get("system_bloods")) or 0) + (num(p.get("user_bloods")) or 0)
+    bloods = sum(num(p.get(k)) or 0 for k in ("system_bloods", "user_bloods", "challenge_bloods"))
     stats = [
         ("Points", p.get("points")),
         ("System owns", p.get("system_owns")),
@@ -382,7 +382,7 @@ def page_html(snap, history, site_url: str, watermark: str, repo_url: str) -> st
     t = snap.get("totals") or {}
     name = p.get("name", "Unknown")
     rank = p.get("rank") or "Unranked"
-    bloods = (num(p.get("system_bloods")) or 0) + (num(p.get("user_bloods")) or 0)
+    bloods = sum(num(p.get(k)) or 0 for k in ("system_bloods", "user_bloods", "challenge_bloods"))
     machines, challenges = t.get("machines") or {}, t.get("challenges") or {}
     sherlocks = t.get("sherlocks") or {}
 
