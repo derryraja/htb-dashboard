@@ -268,6 +268,18 @@ def note(msg: str):
 
 # --------------------------------------------------------------------------- avatar
 
+def sniff_image(blob: bytes) -> str | None:
+    if blob.startswith(b"\x89PNG"):
+        return "png"
+    if blob.startswith(b"\xff\xd8"):
+        return "jpg"
+    if blob[:4] == b"RIFF" and blob[8:12] == b"WEBP":
+        return "webp"
+    if blob[:4] == b"GIF8":
+        return "gif"
+    return None
+
+
 def download_avatar(avatar_path: str) -> str | None:
     """Save the public avatar image. No token is sent with this request."""
     if not avatar_path:
@@ -279,30 +291,28 @@ def download_avatar(avatar_path: str) -> str | None:
         path = "/" + avatar_path.lstrip("/")
         candidates = [f"{api.scheme}://{api.netloc}{path}",
                       f"https://www.hackthebox.com{path}",
-                      f"https://app.hackthebox.com{path}"]
-    allowed = {api.hostname}
+                      f"https://app.hackthebox.com{path}",
+                      f"https://account.hackthebox.com{path}"]
     for url in candidates:
         host = urlparse(url).hostname or ""
-        if host not in allowed and not host.endswith("hackthebox.com"):
+        if urlparse(url).scheme != "https" and host != api.hostname:
             continue
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-            with OPENER.open(req, timeout=TIMEOUT) as resp:
-                ctype = resp.headers.get("Content-Type", "")
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "image/*"})
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:  # no Authorization header here
                 blob = resp.read(1_000_001)
-            if not ctype.startswith("image/") or len(blob) > 1_000_000:
-                continue
-            ext = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp",
-                   "image/gif": "gif"}.get(ctype.split(";")[0], None)
-            if not ext:
-                continue
-            for old in DOCS.glob("avatar.*"):
-                old.unlink()
-            out = DOCS / f"avatar.{ext}"
-            out.write_bytes(blob)
-            return out.name
-        except (urllib.error.URLError, ApiError, TimeoutError):
+        except Exception as e:  # noqa: BLE001 - any failure just means "try the next candidate"
+            note(f"avatar: {host} -> {getattr(e, 'code', '') or type(e).__name__}")
             continue
+        ext = sniff_image(blob)
+        if not ext or len(blob) > 1_000_000:
+            note(f"avatar: {host} returned something that isn't a small image")
+            continue
+        for old in DOCS.glob("avatar.*"):
+            old.unlink()
+        out = DOCS / f"avatar.{ext}"
+        out.write_bytes(blob)
+        return out.name
     note("could not download avatar; the card will show initials instead")
     return None
 
