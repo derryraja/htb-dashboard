@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T10:58:57Z",
+  "generated_at": "2026-12-08T11:20:37Z",
   "profile": {
     "id": 687842,
     "name": "derryraja",
@@ -11,6 +11,7 @@
     "user_owns": 0,
     "system_bloods": 0,
     "user_bloods": 0,
+    "challenge_bloods": 0,
     "respects": 0,
     "current_rank_progress": 0,
     "next_rank": "Script Kiddie",
@@ -37,27 +38,45 @@
   },
   "machines_by_os": [
     {
-      "name": "Easy",
+      "name": "Linux",
       "owned": 0,
-      "total": 167,
+      "total": 377,
       "percent": 0.0
     },
     {
-      "name": "Medium",
+      "name": "Windows",
       "owned": 0,
-      "total": 199,
+      "total": 173,
       "percent": 0.0
     },
     {
-      "name": "Hard",
+      "name": "OpenBSD",
       "owned": 0,
-      "total": 126,
+      "total": 5,
       "percent": 0.0
     },
     {
-      "name": "Insane",
+      "name": "FreeBSD",
       "owned": 0,
-      "total": 72,
+      "total": 3,
+      "percent": 0.0
+    },
+    {
+      "name": "Solaris",
+      "owned": 0,
+      "total": 1,
+      "percent": 0.0
+    },
+    {
+      "name": "Other",
+      "owned": 0,
+      "total": 4,
+      "percent": 0.0
+    },
+    {
+      "name": "Android",
+      "owned": 0,
+      "total": 1,
       "percent": 0.0
     }
   ],
