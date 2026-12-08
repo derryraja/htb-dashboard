@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T11:20:37Z",
+  "generated_at": "2026-12-08T11:22:17Z",
   "profile": {
     "id": 687842,
     "name": "derryraja",
@@ -20,7 +20,7 @@
     "country_name": "United Kingdom",
     "country_code": "GB",
     "profile_url": "https://app.hackthebox.com/profile/687842",
-    "avatar_file": null
+    "avatar_file": "avatar.png"
   },
   "totals": {
     "machines": {
