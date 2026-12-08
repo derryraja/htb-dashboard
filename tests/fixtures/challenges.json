@@ -1,0 +1,58 @@
+{
+  "profile": {
+    "challenge_owns": {
+      "solved": 27,
+      "total": 593
+    },
+    "challenge_categories": [
+      {
+        "name": "Web",
+        "completion_percentage": 8.2,
+        "owned_flags": 9,
+        "total_flags": 110
+      },
+      {
+        "name": "Crypto",
+        "completion_percentage": 5.5,
+        "owned_flags": 5,
+        "total_flags": 91
+      },
+      {
+        "name": "Forensics",
+        "completion_percentage": 9.6,
+        "owned_flags": 7,
+        "total_flags": 73
+      },
+      {
+        "name": "Reversing",
+        "completion_percentage": 2.2,
+        "owned_flags": 2,
+        "total_flags": 92
+      },
+      {
+        "name": "Pwn",
+        "completion_percentage": 1.1,
+        "owned_flags": 1,
+        "total_flags": 88
+      },
+      {
+        "name": "Hardware",
+        "completion_percentage": 6.4,
+        "owned_flags": 3,
+        "total_flags": 47
+      },
+      {
+        "name": "Mobile",
+        "completion_percentage": 0,
+        "owned_flags": 0,
+        "total_flags": 32
+      },
+      {
+        "name": "Misc",
+        "completion_percentage": 0,
+        "owned_flags": 0,
+        "total_flags": 60
+      }
+    ]
+  }
+}

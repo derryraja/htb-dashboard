@@ -1,0 +1,10 @@
+{
+  "info": {
+    "id": 1234567,
+    "name": "sample-hacker",
+    "email": "should-not-leak@example.com",
+    "timezone": "Europe/London",
+    "isVip": false,
+    "avatar": "/storage/avatars/sample.png"
+  }
+}

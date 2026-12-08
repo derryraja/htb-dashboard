@@ -1,0 +1,41 @@
+{
+  "profile": {
+    "id": 1234567,
+    "name": "sample-hacker",
+    "system_owns": 38,
+    "user_owns": 44,
+    "user_bloods": 0,
+    "system_bloods": 1,
+    "team": {
+      "id": 1,
+      "name": "Sample Team",
+      "ranking": 120,
+      "avatar": null
+    },
+    "respects": 17,
+    "rank": "Hacker",
+    "rank_id": 3,
+    "current_rank_progress": 34,
+    "next_rank": "Pro Hacker",
+    "next_rank_points": null,
+    "rank_ownership": "28.4",
+    "rank_requirement": 45,
+    "ranking": 2817,
+    "avatar": "/storage/avatars/sample.png",
+    "timezone": "Europe/London",
+    "points": 215,
+    "country_name": "United Kingdom",
+    "country_code": "GB",
+    "university_name": null,
+    "description": "free text",
+    "github": null,
+    "linkedin": null,
+    "twitter": null,
+    "website": null,
+    "isVip": false,
+    "public": true,
+    "isRespected": false,
+    "isFollowed": false,
+    "email": "should-not-leak@example.com"
+  }
+}

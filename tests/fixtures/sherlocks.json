@@ -1,0 +1,34 @@
+{
+  "profile": {
+    "sherlock_owns": {
+      "solved": 6,
+      "total": 111
+    },
+    "categories": [
+      {
+        "name": "DFIR",
+        "completion_percentage": 7.9,
+        "owned_sherlocks": 3,
+        "total_sherlocks": 38
+      },
+      {
+        "name": "SOC",
+        "completion_percentage": 6.7,
+        "owned_sherlocks": 2,
+        "total_sherlocks": 30
+      },
+      {
+        "name": "Malware Analysis",
+        "completion_percentage": 4,
+        "owned_sherlocks": 1,
+        "total_sherlocks": 25
+      },
+      {
+        "name": "Threat Intelligence",
+        "completion_percentage": 0,
+        "owned_sherlocks": 0,
+        "total_sherlocks": 18
+      }
+    ]
+  }
+}

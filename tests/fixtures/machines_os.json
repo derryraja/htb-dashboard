@@ -1,0 +1,40 @@
+{
+  "profile": {
+    "machine_owns": {
+      "solved": 42,
+      "total": 512
+    },
+    "operating_systems": [
+      {
+        "name": "Linux",
+        "completion_percentage": 9.4,
+        "owned_machines": 32,
+        "total_machines": 340
+      },
+      {
+        "name": "Windows",
+        "completion_percentage": 6.1,
+        "owned_machines": 9,
+        "total_machines": 148
+      },
+      {
+        "name": "FreeBSD",
+        "completion_percentage": 25,
+        "owned_machines": 1,
+        "total_machines": 4
+      },
+      {
+        "name": "OpenBSD",
+        "completion_percentage": 0,
+        "owned_machines": 0,
+        "total_machines": 5
+      },
+      {
+        "name": "Other",
+        "completion_percentage": 0,
+        "owned_machines": 0,
+        "total_machines": 15
+      }
+    ]
+  }
+}

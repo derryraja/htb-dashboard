@@ -1,0 +1,57 @@
+{
+  "profile": {
+    "activity": [
+      {
+        "date": "2026-12-06T19:42:10.000000Z",
+        "date_diff": "1 day ago",
+        "object_type": "machine",
+        "type": "root",
+        "first_blood": false,
+        "id": 1,
+        "name": "Lanternfish",
+        "points": 20
+      },
+      {
+        "date": "2026-12-06T18:05:44.000000Z",
+        "date_diff": "1 day ago",
+        "object_type": "machine",
+        "type": "user",
+        "first_blood": false,
+        "id": 1,
+        "name": "Lanternfish",
+        "points": 10
+      },
+      {
+        "date": "2026-12-03T21:11:02.000000Z",
+        "date_diff": "4 days ago",
+        "object_type": "challenge",
+        "type": "challenge",
+        "first_blood": false,
+        "id": 2,
+        "name": "Rusty Cipher",
+        "points": 10,
+        "challenge_category": "Crypto"
+      },
+      {
+        "date": "2026-11-29T20:30:00.000000Z",
+        "date_diff": "1 week ago",
+        "object_type": "machine",
+        "type": "root",
+        "first_blood": true,
+        "id": 3,
+        "name": "Copperhead",
+        "points": 30
+      },
+      {
+        "date": "2026-11-28T17:15:00.000000Z",
+        "date_diff": "1 week ago",
+        "object_type": "sherlock",
+        "type": "sherlock",
+        "first_blood": false,
+        "id": 4,
+        "name": "Night Shift",
+        "points": 0
+      }
+    ]
+  }
+}
