@@ -404,8 +404,8 @@ def main() -> int:
         return None, previous.get(section, [])
 
     m_resp, machines = optional("machines_by_os",
-                                ["user/profile/progress/machines/os/{id}",
-                                 "user/profile/progress/machines/{id}"],
+                                ["user/profile/progress/machines/{id}",
+                                 "user/profile/progress/machines/os/{id}"],
                                 lambda r: normalise_progress(r, ("machine_os", "operating_systems", "os")))
     c_resp, challenges = optional("challenges_by_category",
                                   ["user/profile/progress/challenges/{id}"], normalise_progress)
