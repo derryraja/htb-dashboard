@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T19:10:00Z",
+  "generated_at": "2026-12-10T21:04:59Z",
   "profile": {
     "id": 687842,
     "name": "derryraja",
@@ -25,7 +25,7 @@
   "totals": {
     "machines": {
       "owned": 0,
-      "total": 564
+      "total": 565
     },
     "challenges": {
       "owned": 0,
@@ -33,7 +33,7 @@
     },
     "sherlocks": {
       "owned": 0,
-      "total": 332
+      "total": 333
     }
   },
   "machines_by_os": [
@@ -46,7 +46,7 @@
     {
       "name": "Windows",
       "owned": 0,
-      "total": 173,
+      "total": 174,
       "percent": 0.0
     },
     {
@@ -200,7 +200,7 @@
     {
       "name": "Malware Analysis",
       "owned": 0,
-      "total": 92,
+      "total": 93,
       "percent": 0.0
     },
     {
