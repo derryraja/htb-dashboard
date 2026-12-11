@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T21:04:59Z",
+  "generated_at": "2026-12-11T22:10:43Z",
   "profile": {
     "id": 687842,
     "name": "derryraja",
@@ -29,11 +29,11 @@
     },
     "challenges": {
       "owned": 0,
-      "total": 867
+      "total": 868
     },
     "sherlocks": {
       "owned": 0,
-      "total": 333
+      "total": 334
     }
   },
   "machines_by_os": [
@@ -90,7 +90,7 @@
     {
       "name": "Crypto",
       "owned": 0,
-      "total": 133,
+      "total": 134,
       "percent": 0.0
     },
     {
@@ -188,7 +188,7 @@
     {
       "name": "DFIR",
       "owned": 0,
-      "total": 192,
+      "total": 193,
       "percent": 0.0
     },
     {
