@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T11:48:37Z",
+  "generated_at": "2026-12-18T11:29:32Z",
   "profile": {
     "id": 687842,
     "name": "derryraja",
@@ -33,7 +33,7 @@
     },
     "sherlocks": {
       "owned": 0,
-      "total": 334
+      "total": 335
     }
   },
   "machines_by_os": [
@@ -188,7 +188,7 @@
     {
       "name": "DFIR",
       "owned": 0,
-      "total": 193,
+      "total": 194,
       "percent": 0.0
     },
     {
